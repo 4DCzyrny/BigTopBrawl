@@ -13,7 +13,13 @@ MonoBehaviour:
   m_Name: P2Stats
   m_EditorClassIdentifier: 
   id: 1
-  lightDmg: 1
-  heavyDmg: 1
-  health: 3
-  maxHealth: 3
+  lightDmg: 4
+  heavyDmg: 8
+  health: 75
+  maxHealth: 75
+  speed: 7
+  jump: 45
+  blockScore: 0.5
+  attackSpeed: 0.5
+  heavySpeed: 1.1
+  canHitAmount: 5

@@ -14,13 +14,13 @@ public class playerSwitcher : MonoBehaviour
         {
             stats.lightDmg = 4;
             stats.heavyDmg = 8;
-            stats.health = 30;
-            stats.maxHealth = 30;
-            stats.speed = 4f;
-            stats.jump = 9f;
+            stats.health = 75;
+            stats.maxHealth = 75;
+            stats.speed = 7f;
+            stats.jump = 11f;
             stats.blockScore = 0.5f;
-            stats.attackSpeed = 0.7f;
-            stats.heavySpeed = 1.5f;
+            stats.attackSpeed = 0.5f;
+            stats.heavySpeed = 1.1f;
             stats.canHitAmount = 5f;
         }
         // Character 2: Glass-Cannon Sasha
@@ -28,13 +28,13 @@ public class playerSwitcher : MonoBehaviour
         {
             stats.lightDmg = 6;
             stats.heavyDmg = 10;
-            stats.health = 20;
-            stats.maxHealth = 20;
+            stats.health = 60;
+            stats.maxHealth = 60;
             stats.speed = 7f;
             stats.jump = 11f;
             stats.blockScore = 0.4f;
             stats.attackSpeed = 0.6f;
-            stats.heavySpeed = 1.7f;
+            stats.heavySpeed = 1.3f;
             stats.canHitAmount = 4f;
         }
         // Character 3: Rushdown Pedro
@@ -42,13 +42,13 @@ public class playerSwitcher : MonoBehaviour
         {
             stats.lightDmg = 2;
             stats.heavyDmg = 6;
-            stats.health = 23;
-            stats.maxHealth = 23;
+            stats.health = 70;
+            stats.maxHealth = 70;
             stats.speed = 11f;
-            stats.jump = 11f;
+            stats.jump = 14f;
             stats.blockScore = 0.6f;
-            stats.attackSpeed = 0.7f;
-            stats.heavySpeed = 1f;
+            stats.attackSpeed = 0.2f;
+            stats.heavySpeed = 0.9f;
             stats.canHitAmount = 7f;
         }
         // Character 4: 
@@ -56,8 +56,8 @@ public class playerSwitcher : MonoBehaviour
         {
             stats.lightDmg = 7;
             stats.heavyDmg = 7;
-            stats.health = 7;
-            stats.maxHealth = 7;
+            stats.health = 70;
+            stats.maxHealth = 70;
             stats.speed = 7f;
             stats.jump = 7f;
             stats.blockScore = 0.7f;
@@ -70,8 +70,8 @@ public class playerSwitcher : MonoBehaviour
         {
             stats.lightDmg = 4.5f;
             stats.heavyDmg = 6.25f;
-            stats.health = 9.5f;
-            stats.maxHealth = 9.5f;
+            stats.health = 79.5f;
+            stats.maxHealth = 79.5f;
             stats.speed = 7.5f;
             stats.jump = 9.6f;
             stats.blockScore = 0.5f;
@@ -85,41 +85,41 @@ public class playerSwitcher : MonoBehaviour
         {
             stats2.lightDmg = 4;
             stats2.heavyDmg = 8;
-            stats2.health = 30;
-            stats2.maxHealth = 30;
-            stats2.speed = 4f;
-            stats2.jump = 9f;
+            stats2.health = 75;
+            stats2.maxHealth = 75;
+            stats2.speed = 7f;
+            stats2.jump = 11f;
             stats2.blockScore = 0.5f;
-            stats2.attackSpeed = 0.7f;
-            stats2.heavySpeed = 1.5f;
+            stats2.attackSpeed = 0.5f;
+            stats2.heavySpeed = 1.1f;
             stats2.canHitAmount = 5f;
         }
         // Character 2: 
         if (stats2.id == 2)
         {
-            stats2.lightDmg = 5;
-            stats2.heavyDmg = 8;
-            stats2.health = 9;
-            stats2.maxHealth = 9;
+            stats2.lightDmg = 6;
+            stats2.heavyDmg = 10;
+            stats2.health = 60;
+            stats2.maxHealth = 60;
             stats2.speed = 7f;
             stats2.jump = 11f;
             stats2.blockScore = 0.4f;
-            stats2.attackSpeed = 0.9f;
-            stats2.heavySpeed = 1.7f;
+            stats2.attackSpeed = 0.6f;
+            stats2.heavySpeed = 1.3f;
             stats2.canHitAmount = 4f;
         }
         // Character 3: 
         if (stats2.id == 3)
         {
-            stats2.lightDmg = 4;
+            stats2.lightDmg = 2;
             stats2.heavyDmg = 6;
-            stats2.health = 14;
-            stats2.maxHealth = 14;
-            stats2.speed = 6f;
-            stats2.jump = 9f;
+            stats2.health = 70;
+            stats2.maxHealth = 70;
+            stats2.speed = 11f;
+            stats2.jump = 14f;
             stats2.blockScore = 0.6f;
-            stats2.attackSpeed = 0.4f;
-            stats2.heavySpeed = 1f;
+            stats2.attackSpeed = 0.2f;
+            stats2.heavySpeed = 0.9f;
             stats2.canHitAmount = 7f;
         }
         // Character 4:
@@ -127,8 +127,8 @@ public class playerSwitcher : MonoBehaviour
         {
             stats2.lightDmg = 7;
             stats2.heavyDmg = 7;
-            stats2.health = 7;
-            stats2.maxHealth = 7;
+            stats2.health = 70;
+            stats2.maxHealth = 70;
             stats2.speed = 7f;
             stats2.jump = 7f;
             stats2.blockScore = 0.7f;
@@ -141,8 +141,8 @@ public class playerSwitcher : MonoBehaviour
         {
             stats2.lightDmg = 4.5f;
             stats2.heavyDmg = 6.25f;
-            stats2.health = 9.5f;
-            stats2.maxHealth = 9.5f;
+            stats2.health = 79.5f;
+            stats2.maxHealth = 79.5f;
             stats2.speed = 7f;
             stats2.jump = 7f;
             stats2.blockScore = 0.5f;

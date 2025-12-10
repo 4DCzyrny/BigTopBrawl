@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Rendering.Universal.ShaderGUI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,6 +15,15 @@ public class SceneChanger : MonoBehaviour
     public PlayerTwoStats p2st;
     bool isPaused = false;
 
+    // Audio
+    public AudioSource backSound;
+    public AudioSource playSound;
+    public AudioSource selectSound;
+    public AudioSource fightMusic;
+    public AudioSource pauseMusic;
+    public AudioSource charMusic;
+    public AudioSource startMusic;
+
     void Start()
     {
         charMenu.SetActive(false);
@@ -21,6 +31,7 @@ public class SceneChanger : MonoBehaviour
         pauseMenu.SetActive(false);
         sureMenu.SetActive(false);
         isPaused = false;
+        pauseMusic.mute = true;
     }
 
     void Update()
@@ -42,28 +53,41 @@ public class SceneChanger : MonoBehaviour
     {
         if (p1st.id != 0 && p2st.id != 0)
         {
-            SceneManager.LoadScene("Arena");
+            playSound.Play();
+            StartCoroutine(startsoundwaiter());
         }
     }
 
     public void OpenCharSelect()
     {
         charMenu.SetActive(true);
+        selectSound.Play();
+        startMusic.mute = true;
+        charMusic.mute = false;
     }
 
     public void closeCharSelect()
     {
         charMenu.SetActive(false);
+        backSound.Play();
+        startMusic.mute = false;
+        charMusic.mute = true;
     }
 
     public void ControlsButton()
     {
         controlsMenu.SetActive(true);
+        selectSound.Play();
+        startMusic.mute = true;
+        pauseMusic.mute = false;
     }
 
     public void CloseControls()
     {
         controlsMenu.SetActive(false);
+        backSound.Play();
+        startMusic.mute = false;
+        pauseMusic.mute = true;
     }
 
     public void QuitButton()
@@ -73,16 +97,22 @@ public class SceneChanger : MonoBehaviour
 
     public void OpenPauseMenu()
     {
+        selectSound.Play();
         pauseMenu.SetActive(true);
         isPaused = true;
         vdet.gameRunning = false;
+        pauseMusic.mute = false;
+        fightMusic.mute = true;
     }
 
     public void ClosePauseMenu()
     {
+        backSound.Play();
         pauseMenu.SetActive(false);
         isPaused = false;
         vdet.gameRunning = true;
+        pauseMusic.mute = true;
+        fightMusic.mute = false;
     }
 
     public void ToMenu()
@@ -92,11 +122,22 @@ public class SceneChanger : MonoBehaviour
 
     public void NoButton()
     {
+        backSound.Play();
         sureMenu.SetActive(false);
     }
 
     public void OpenSure()
     {
+        selectSound.Play();
         sureMenu.SetActive(true);
+    }
+
+    public IEnumerator startsoundwaiter()
+    {
+        while (playSound.isPlaying)
+        {
+            yield return null;
+        }
+        SceneManager.LoadScene("Arena");
     }
 }

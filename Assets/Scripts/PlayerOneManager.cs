@@ -12,9 +12,11 @@ public class PlayerOneManager : MonoBehaviour
     bool isJumping = false;
     public bool canMove = true;
     Rigidbody2D rb;
-
+    public float backmult = 0.8f;
+    public Transform p1tf;
+    public Transform p2tf;
     // Attack Things
-    public float P1AttackType = 1;
+    public int P1AttackType = 1;
     public bool P1IsAttacking = false;
     public bool P1CanAttack = true;
     public bool P1WasHit = false;
@@ -33,10 +35,20 @@ public class PlayerOneManager : MonoBehaviour
     public float effectDuration = 1f;
     public float fadeOutDuration = 0.5f;
     private Coroutine blockCo;
+    public int latCtr = 0;
+    private Coroutine latReset;
 
     // Animation Things
     public Animator playerAnim;
 
+    // Sound Things
+    public AudioSource lightAttackSound;
+    public AudioSource heavyAttackSound;
+    public AudioSource light1;
+    public AudioSource light2;
+    public AudioSource light3;
+    public AudioSource block;
+    public AudioSource jump;
     void Start()
     {
         // Movement
@@ -45,6 +57,23 @@ public class PlayerOneManager : MonoBehaviour
         P1Hitbox.SetActive(false);
         UpdateHitboxPosition();
         originalColor = playerSpriteR.material.color;
+        // Sound
+        if (playerStats.id == 1)
+        {
+            lightAttackSound.resource = light1.resource;
+        }
+        else if (playerStats.id == 2)
+        {
+            lightAttackSound.resource = light2.resource;
+        }
+        else if (playerStats.id == 3)
+        {
+            lightAttackSound.resource = light3.resource;
+        }
+        else
+        {
+            lightAttackSound.resource = light1.resource;
+        }
     }
 
     // Update is called once per frame
@@ -58,7 +87,9 @@ public class PlayerOneManager : MonoBehaviour
         if (Input.GetButtonDown("P1Jump") && !isJumping && canMove)
         {
             rb.velocity = new Vector2(rb.velocity.x, playerStats.jump);
+            jump.Play();
             isJumping = true;
+            playerAnim.SetBool("isJumping", true);
         }
 
         if (!canMove)
@@ -73,7 +104,7 @@ public class PlayerOneManager : MonoBehaviour
         HitboxPointRight.position = transform.position + rightOffset;
         HitboxPointLeft.position = transform.position + leftOffset;
 
-        // Attacks
+        // Fighting Ifs
         if (Input.GetKeyDown(KeyCode.F) && !P1IsAttacking && P1CanAttack)
         {
             StartCoroutine(P1LightAttack());
@@ -91,13 +122,17 @@ public class PlayerOneManager : MonoBehaviour
             isBlocking = true;
             canMove = false;
             P1CanAttack = false;
+            playerAnim.SetBool("isBlocking", true);
         }
         if (Input.GetKeyUp(KeyCode.E) && isBlocking)
         {
             isBlocking = false;
             canMove = true;
             P1CanAttack = true;
+            playerAnim.SetBool("isBlocking", false);
         }
+        // Anim
+        playerAnim.SetInteger("id", playerStats.id);
     }
 
     private void FixedUpdate()
@@ -107,13 +142,24 @@ public class PlayerOneManager : MonoBehaviour
         {
             if (horizontalInput != 0)
             {
-                rb.velocity = new Vector2(horizontalInput * playerStats.speed, rb.velocity.y);
-                playerAnim.SetBool("isWalking", true);
+                if (horizontalInput < 0 && isFacingRight || horizontalInput > 0 && !isFacingRight)
+                {
+                    rb.velocity = new Vector2(horizontalInput * playerStats.speed * backmult, rb.velocity.y);
+                    playerAnim.SetBool("isWalkingBack", true);
+                    playerAnim.SetBool("isWalking", false);
+                }
+                else
+                {
+                    rb.velocity = new Vector2(horizontalInput * playerStats.speed, rb.velocity.y);
+                    playerAnim.SetBool("isWalking", true);
+                    playerAnim.SetBool("isWalkingBack", false);
+                }
             }
             else
             {
                 rb.velocity = new Vector2(0, rb.velocity.y);
                 playerAnim.SetBool("isWalking", false);
+                playerAnim.SetBool("isWalkingBack", false);
             }
         }
     }
@@ -121,7 +167,7 @@ public class PlayerOneManager : MonoBehaviour
     // Movement Functions
     void FlipSprite()
     {
-        if (isFacingRight && canMove && horizontalInput < 0f || !isFacingRight && canMove && horizontalInput > 0f)
+        if (isFacingRight && canMove && p1tf.position.x > p2tf.position.x || !isFacingRight && canMove && p2tf.position.x > p1tf.position.x)
         {
             isFacingRight = !isFacingRight;
             Vector3 ls = transform.localScale;
@@ -134,6 +180,7 @@ public class PlayerOneManager : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         isJumping = false;
+        playerAnim.SetBool("isJumping", false);
     }
 
     // Attack Functions
@@ -143,25 +190,31 @@ public class PlayerOneManager : MonoBehaviour
         canMove = false;
         canBlock = false;
         P1Hitbox.SetActive(true);
+        playerAnim.SetBool("isLightAttacking", true);
         yield return new WaitForSeconds(playerStats.attackSpeed);
         P1Hitbox.SetActive(false);
         P1IsAttacking = false;
         canMove = true;
         canBlock = true;
+        playerAnim.SetBool("isLightAttacking", false);
         yield break;
     }
 
     public IEnumerator P1HeavyAttack()
     {
         UpdateHitboxPosition();
+        playerAnim.SetBool("isHeavyCharging", true);
         canMove = false;
         canBlock = false;
         yield return new WaitForSeconds(playerStats.heavySpeed);
+        playerAnim.SetBool("isHeavyCharging", false);
         if (!P1WasHit)
         {
             P1Hitbox.SetActive(true);
+            playerAnim.SetBool("isHeavyAttacking", true);
             yield return new WaitForSeconds(playerStats.attackSpeed);
         }
+        playerAnim.SetBool("isHeavyAttacking", false);
         P1Hitbox.SetActive(false);
         P1IsAttacking = false;
         canMove = true;
@@ -169,7 +222,7 @@ public class PlayerOneManager : MonoBehaviour
         yield break;
     }
 
-    public void TakeDamage(float damage, int latCtr)
+    public void TakeDamage(float damage, int latCtr, int attackType)
     {
         if (isBlocking || latCtr >= player2Stats.canHitAmount)
         {
@@ -182,6 +235,8 @@ public class PlayerOneManager : MonoBehaviour
         }
         else
         {
+            playerAnim.SetBool("isHit", true);
+            playerAnim.SetInteger("hitType", attackType);
             playerStats.health -= damage;
             P1CanAttack = false;
             P1WasHit = true;
@@ -203,11 +258,16 @@ public class PlayerOneManager : MonoBehaviour
         canMove = true;
         canBlock = true;
         attackCoroutine = null;
+        playerAnim.SetBool("isHit", false);
+        playerAnim.SetInteger("hitType", 0);
         yield break;
     }
 
+    // Block Functions
+
     public IEnumerator BlockEffect()
     {
+        block.Play();
         playerSpriteR.material.color = blockColor;
         yield return new WaitForSeconds(effectDuration);
         float timer = 0f;
@@ -218,6 +278,21 @@ public class PlayerOneManager : MonoBehaviour
             yield return null;
         }
         playerSpriteR.material.color = originalColor;
+    }
+
+    public void StartReset()
+    {
+        if (latReset != null)
+        {
+            StopCoroutine(latReset);
+        }
+        latReset = StartCoroutine(LatResets());
+    }
+    public IEnumerator LatResets()
+    {
+        yield return new WaitForSeconds(3);
+        latCtr = 0;
+        yield break;
     }
     
     void UpdateHitboxPosition()

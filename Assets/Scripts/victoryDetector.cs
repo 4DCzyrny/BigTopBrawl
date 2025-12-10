@@ -19,6 +19,14 @@ public class victoryDetector : MonoBehaviour
     public PlayerTwoManager manager2;
     public float timer = 150f;
     public bool gameRunning = true;
+    public AudioSource fightMusic;
+    public AudioSource winMusic;
+
+    // Animatyion
+    public Animator player1Anim;
+    public Animator player2Anim;
+
+
 
     void Start()
     {
@@ -28,6 +36,8 @@ public class victoryDetector : MonoBehaviour
         timerSprite.SetActive(true);
         timer = 150f;
         background.sprite = bgnormal;
+        fightMusic.mute = true;
+        winMusic.mute = true;
     }
     void Update()
     {
@@ -41,6 +51,9 @@ public class victoryDetector : MonoBehaviour
             manager2.P2CanAttack = false;
             manager2.canMove = false;
             gameRunning = false;
+            fightMusic.mute = true;
+            winMusic.mute = false;
+            player2Anim.SetBool("isDead", true);
         }
         if (stats.health <= 0)
         {
@@ -51,6 +64,9 @@ public class victoryDetector : MonoBehaviour
             manager2.P2CanAttack = false;
             manager2.canMove = false;
             gameRunning = false;
+            fightMusic.mute = true;
+            winMusic.mute = false;
+            player1Anim.SetBool("isDead", true);
         }
         if (timer > 0 && gameRunning)
         {
@@ -63,6 +79,7 @@ public class victoryDetector : MonoBehaviour
             manager.canMove = false;
             manager2.P2CanAttack = false;
             manager2.canMove = false;
+            fightMusic.mute = true;
         }
     }
 }
