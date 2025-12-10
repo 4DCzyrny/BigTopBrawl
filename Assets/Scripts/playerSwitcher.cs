@@ -17,7 +17,7 @@ public class playerSwitcher : MonoBehaviour
             stats.health = 75;
             stats.maxHealth = 75;
             stats.speed = 7f;
-            stats.jump = 11f;
+            stats.jump = 35f;
             stats.blockScore = 0.5f;
             stats.attackSpeed = 0.5f;
             stats.heavySpeed = 1.1f;
@@ -31,7 +31,7 @@ public class playerSwitcher : MonoBehaviour
             stats.health = 60;
             stats.maxHealth = 60;
             stats.speed = 7f;
-            stats.jump = 11f;
+            stats.jump = 35f;
             stats.blockScore = 0.4f;
             stats.attackSpeed = 0.6f;
             stats.heavySpeed = 1.3f;
@@ -45,7 +45,7 @@ public class playerSwitcher : MonoBehaviour
             stats.health = 70;
             stats.maxHealth = 70;
             stats.speed = 11f;
-            stats.jump = 14f;
+            stats.jump = 38f;
             stats.blockScore = 0.6f;
             stats.attackSpeed = 0.2f;
             stats.heavySpeed = 0.9f;
@@ -88,7 +88,7 @@ public class playerSwitcher : MonoBehaviour
             stats2.health = 75;
             stats2.maxHealth = 75;
             stats2.speed = 7f;
-            stats2.jump = 11f;
+            stats2.jump = 35f;
             stats2.blockScore = 0.5f;
             stats2.attackSpeed = 0.5f;
             stats2.heavySpeed = 1.1f;
@@ -102,7 +102,7 @@ public class playerSwitcher : MonoBehaviour
             stats2.health = 60;
             stats2.maxHealth = 60;
             stats2.speed = 7f;
-            stats2.jump = 11f;
+            stats2.jump = 35f;
             stats2.blockScore = 0.4f;
             stats2.attackSpeed = 0.6f;
             stats2.heavySpeed = 1.3f;
@@ -116,7 +116,7 @@ public class playerSwitcher : MonoBehaviour
             stats2.health = 70;
             stats2.maxHealth = 70;
             stats2.speed = 11f;
-            stats2.jump = 14f;
+            stats2.jump = 38f;
             stats2.blockScore = 0.6f;
             stats2.attackSpeed = 0.2f;
             stats2.heavySpeed = 0.9f;

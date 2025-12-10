@@ -130,7 +130,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Venester Walking Forward 2_0: -8997360523997319341
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

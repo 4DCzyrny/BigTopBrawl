@@ -130,7 +130,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      venister walking backwards 2 finished_0: 1186882634476472857
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

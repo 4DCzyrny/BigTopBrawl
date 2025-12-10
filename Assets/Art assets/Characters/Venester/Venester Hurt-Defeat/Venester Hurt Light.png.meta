@@ -130,7 +130,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Venester Hurt Light_0: 347974565510893487
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

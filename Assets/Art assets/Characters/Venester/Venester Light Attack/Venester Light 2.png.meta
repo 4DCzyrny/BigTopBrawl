@@ -130,7 +130,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Venester Light 2_0: 7813839964371941802
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

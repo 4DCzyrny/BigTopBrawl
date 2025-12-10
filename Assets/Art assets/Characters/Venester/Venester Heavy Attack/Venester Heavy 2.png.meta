@@ -130,7 +130,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Venester Heavy 2_0: -443565788454471032
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

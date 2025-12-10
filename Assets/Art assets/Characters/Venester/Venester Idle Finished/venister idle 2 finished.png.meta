@@ -130,7 +130,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      venister idle 2 finished_0: 3950736998917634666
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

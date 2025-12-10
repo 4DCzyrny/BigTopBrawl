@@ -130,7 +130,8 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Big-Top Brawl Menu Background_0: -7864616755554702184
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -98,7 +98,7 @@ public class PlayerOneManager : MonoBehaviour
         }
         else
         {
-            rb.gravityScale = 2;
+            rb.gravityScale = 5;
         }
 
         HitboxPointRight.position = transform.position + rightOffset;
